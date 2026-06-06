@@ -1,0 +1,72 @@
+<html>
+    <title>My Website</title>
+    <body>
+        <div id="navbar" style="border-radius: 10px; border: 20px solid #555252;border-width: 1px; height: 50px; background-color: #fdfcfc; margin: auto;display: flex; align-items: center;justify-content: space-between;">
+            <div style="margin:20px;padding:10px">
+                <span>LOGO</span>
+                <input type="text" placeholder="search bar"></input>
+            </div>
+            <div style="margin:20px;padding:10px;justify-content: space-around;">
+                <a href="/">About us</a>
+                <a href="/">Contact</a>
+                <a href="/">Sign up</a>
+                <a href="/">Login</a> 
+            </div>
+        </div> 
+        <div id="leftbar"style="padding:12px;display: flex; flex-direction: row; gap: 10px; justify-content: space-between;">
+            <div style="width:20%">
+                Total items: <span id="total-items">4</span>
+            </div>
+            <div style="width:70%">
+                <div style="display:flex;justify-content: space-between;align-items: center;flex-wrap: wrap;gap: 30px;">
+                    <div id="product1" style="border-radius: 10px; border: 20px solid #555252;border-width: 1px; padding: 10px; display: flex; flex-direction: column; align-items: center;">
+                        <img src="image.png" alt="Product Image" style="width:150px;height:150px;border-radius:10px;">
+                        <p>Iphone</p>
+                        <p>50000</p>
+                        <button style="padding: 10px; margin: 5px;" onclick="addToCart('product1')" >+</button>
+                    </div>
+                    <div id="product2" style="border-radius: 10px; border: 20px solid #555252;border-width: 1px; padding: 10px; display: flex; flex-direction: column; align-items: center;">
+                        <img src="image2.png" alt="Product Image" style="width:150px;height:150px;border-radius:10px;">
+                        <p>Laptop</p>
+                        <p>60000</p>
+                        <button style="padding: 10px; margin: 5px;" onclick="addToCart('product2')" >+</button>
+                    </div>
+                    <div id="product3" style="border-radius: 10px; border: 20px solid #555252;border-width: 1px; padding: 10px; display: flex; flex-direction: column; align-items: center;">
+                        <img src="image3.png" alt="Product Image" style="width:150px;height:150px;border-radius:10px;">
+                        <p>Airpod</p>
+                        <p>2000</p>
+                        <button style="padding: 10px; margin: 5px;" onclick="addToCart('product3')">+</button>
+                    </div>
+                    <div id="product4" style="border-radius: 10px; border: 20px solid #555252;border-width: 1px; padding: 10px; display: flex; flex-direction: column; align-items: center;">
+                        <img src="image4.png" alt="Product Image" style="width:150px;height:150px;border-radius:10px;">
+                        <p>Speaker</p>
+                        <p>4000</p>
+                        <button style="padding: 10px; margin: 5px;" onclick="addToCart('product4')">+</button>
+                    </div>
+                </div>
+            </div>
+            <div style="width:20%">
+                Added items:
+                <p>
+                    <div id="cart-list"></div>
+                </p>
+                <p>Total items: Rs.</p>
+                <p>Total price: Rs.</p>
+            </div>   
+        </div>
+    </body>
+    <script>
+        function addToCart(productId) {
+            const product = document.getElementById(productId);
+            const productName = product.querySelector('p:nth-child(2)').textContent;
+            const productPrice = parseFloat(product.querySelector('p:nth-child(3)').textContent);
+
+            const cartList = document.getElementById('cart-list');
+            const cartItem = document.createElement('div');
+            cartItem.textContent = `${productName} - $${productPrice}`;
+            cartList.appendChild(cartItem);
+        }
+        
+    </script>
+    
+</html>
